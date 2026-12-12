@@ -175,7 +175,7 @@ public class ParsingException extends ConfigurateException {
 
         if (this.context != null) {
             message.append(System.lineSeparator()).append(this.context);
-            if (this.column >= 0 && this.column < this.context.length()) {
+            if (!this.context.isEmpty() && this.column >= 0 && this.column <= this.context.length()) {
                 message.append(System.lineSeparator());
                 if (this.column > 0) {
                     final char[] spaces = new char[this.column - 1];
